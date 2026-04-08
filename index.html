@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Snapshot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Travel Snapshot</h1>
+        <p class="intro">
+          This website helps you explore destinations by showing you what it actually feels like to be there right now. Just type in any location and you’ll instantly see the live weather along with a song that matches the mood of the place. Whether it is a sunny beach, a snowy mountain town, or a rainy city, you get a vibe that brings it to life.
+          <br> <br> The idea is simple. It helps you connect with a destination before you even plan the trip.
+          Use it to get inspired, explore new places, or just daydream about where you could go next. Enter a location, hit search, and see where it takes you. <br> <br> For an even more exciting and spontaneous vacation, try out the surprise me button!
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel controls-panel">
+        <p class="section-kicker">Find a place</p>
+        <label class="label" for="city-input">Destination</label>
+        <div class="search-row">
+          <input id="city-input" type="text" placeholder="Enter a place to build your travel snapshot" autocomplete="off" />
+          <button id="search-btn" type="button">Search</button>
+          <button id="random-btn" type="button" class="ghost-button">Surprise me</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel snapshot-panel">
+        <div class="snapshot-header">
+          <div>
+            <p class="section-kicker">Live snapshot</p>
+            <h2 id="snapshot-heading">Waiting for a destination</h2>
+            <p id="location-line" class="location-line">No place loaded yet.</p>
+          </div>
+          <div id="weather-badge" class="weather-badge" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C10.8954 2 10 2.89543 10 4V14.5351C8.8359 15.2261 8 16.5194 8 18C8 20.2091 9.79086 22 12 22C14.2091 22 16 20.2091 16 18C16 16.5194 15.1641 15.2261 14 14.5351V4C14 2.89543 13.1046 2 12 2Z" stroke="black" stroke-width="1.5"/>
+              <path d="M12 6V14" stroke="black" stroke-width="1.5"/>
+              <circle cx="12" cy="18" r="3" fill="black"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="snapshot-grid">
+          <article class="metric-card metric-card-large">
+            <p class="card-label">Current weather</p>
+            <p id="temperature" class="temperature">--°</p>
+            <p id="condition" class="condition">Search for a place to see the current conditions.</p>
+          </article>
+
+          <article class="metric-card">
+            <p class="card-label">Location</p>
+            <dl class="details-list">
+              <div>
+                <dt>Latitude</dt>
+                <dd id="latitude">—</dd>
+              </div>
+              <div>
+                <dt>Longitude</dt>
+                <dd id="longitude">—</dd>
+              </div>
+              <div>
+                <dt>Region</dt>
+                <dd id="region">—</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="metric-card">
+            <p class="card-label">Conditions</p>
+            <dl class="details-list">
+              <div>
+                <dt>Humidity</dt>
+                <dd id="humidity">—</dd>
+              </div>
+              <div>
+                <dt>Wind</dt>
+                <dd id="wind">—</dd>
+              </div>
+              <div>
+                <dt>Feels like</dt>
+                <dd id="feels-like">—</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="postcard-section">
+      <div class="postcard-copy">
+        <p class="section-kicker">Travel soundtrack</p>
+        <h3>Destination Vibes</h3>
+
+        <article class="soundtrack-card" aria-live="polite">
+          <div class="soundtrack-top">
+            <div class="album-shell">
+              <img id="album-art" alt="Album artwork for the selected travel soundtrack" />
+              <div id="album-fallback" class="album-fallback" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="#000"/>
+                  <circle cx="12" cy="12" r="8" fill="none" stroke="#333" stroke-width="0.5"/>
+                  <circle cx="12" cy="12" r="6" fill="none" stroke="#333" stroke-width="0.5"/>
+                  <circle cx="12" cy="12" r="4" fill="none" stroke="#333" stroke-width="0.5"/>
+                  <circle cx="12" cy="12" r="2" fill="#fff"/>
+                </svg>
+              </div>
+            </div>
+            <div class="soundtrack-copy-block">
+              <p class="card-label">Suggested soundtrack</p>
+              <h4 id="track-title">Pick a place to generate a song</h4>
+              <p id="track-artist" class="track-artist">No track selected yet.</p>
+              <p id="track-vibe" class="track-vibe">We will match a mood based on the destination and weather.</p>
+            </div>
+          </div>
+
+          <div class="soundtrack-meta">
+            <div>
+              <span class="meta-label">Mood</span>
+              <span id="mood-pill" class="meta-pill">Waiting…</span>
+            </div>
+            <div>
+              <span class="meta-label">Match reason</span>
+              <span id="match-reason" class="meta-text">Search to see why a song was chosen.</span>
+            </div>
+          </div>
+
+          <audio id="track-preview" controls preload="none"></audio>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js?v=2" defer></script>
+</body>
+</html>
